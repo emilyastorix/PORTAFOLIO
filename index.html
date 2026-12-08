@@ -214,6 +214,40 @@ main>section.on{display:block}
 .step-img .media img{width:auto;height:auto;max-width:100%;max-height:min(70vh,520px);border:var(--b) solid var(--rule);box-sizing:border-box}
 .steps .n{font-family:var(--osd);font-size:40px;line-height:.9;color:var(--accent)}
 .steps b{font-family:var(--osd);font-weight:400;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+/* Página del estudio de caso: tres actos + epílogo */
+.case-top{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.case-top h1{font-size:clamp(40px,6vw,76px)}
+.case-lead{font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:58ch}
+.case-hero{border:var(--b) solid var(--rule);background:var(--navy);display:flex;justify-content:center}
+.case-hero img{width:auto!important;height:auto!important;max-width:100%;max-height:72vh;object-fit:contain}
+.case-hero canvas{aspect-ratio:128/56;height:auto!important}
+.acts{display:flex;flex-direction:column}
+.act{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px 56px;padding-block:48px;border-top:var(--b) solid var(--rule)}
+.act:first-child{border-top:0;padding-top:8px}
+.act-label{position:sticky;top:calc(var(--hh,67px) + 24px);align-self:start;display:flex;flex-direction:column;gap:6px}
+.act-n{font-family:var(--osd);font-size:clamp(64px,7vw,104px);line-height:.8;color:var(--accent)}
+.act-tema{font-family:var(--osd);font-size:24px;line-height:1.1}
+.act-body{display:flex;flex-direction:column;gap:18px;max-width:760px;min-width:0}
+.act-body h2{font-size:clamp(28px,3.4vw,42px)}
+.act-body>p{font-size:16px}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--b);background:var(--rule);border:var(--b) solid var(--rule);margin:10px 0 0}
+.brief div{background:var(--surface);padding:16px 18px;min-width:0}
+.brief dt{font-family:var(--osd);font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.brief dd{margin:4px 0 0;font-size:14px;line-height:1.55}
+.act .steps{margin-top:6px}
+.quote{margin:14px 0 4px;padding:4px 0 4px 22px;border-left:6px solid var(--accent);font-family:var(--osd);font-size:clamp(24px,2.8vw,34px);line-height:1.1;color:var(--accent);text-wrap:balance}
+.results{list-style:none;margin:6px 0 0;padding:0;border-top:2px solid var(--rule)}
+.results li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:2px solid var(--rule);font-size:15.5px}
+.results .pa{color:var(--accent);width:16px;height:16px}
+.act-img{margin:14px 0 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.act-img .media{background:none;overflow:visible}
+.act-img .media img{width:auto;height:auto;max-width:100%;max-height:min(70vh,520px);border:var(--b) solid var(--rule)}
+.act-img .media canvas{width:min(100%,520px);height:auto;border:var(--b) solid var(--rule)}
+.act-img figcaption{font-family:var(--osd);font-size:18px;letter-spacing:.04em;color:var(--muted)}
+.lessons{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lesson{border:var(--b) solid var(--rule);background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lesson b{font-family:var(--osd);font-weight:400;font-size:23px;line-height:1.1;color:var(--accent)}
+.lesson p{font-size:14.5px;line-height:1.6}
 .maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px;margin-top:18px}
 .maps figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .maps .media{aspect-ratio:1;border:var(--b) solid var(--rule)}
@@ -282,6 +316,11 @@ body[data-view="sobre-mi"] footer .gracias{display:block}   /* "Gracias" solo en
   .about,.p-text{grid-template-columns:1fr;gap:28px}
   /* si queda una casilla sola en la última fila, ocupa todo el ancho */
   .facts div:last-child:nth-child(odd){grid-column:1/-1}
+  /* Estudio de caso: la etiqueta del acto va arriba, en una línea */
+  .act{grid-template-columns:1fr;gap:14px;padding-block:36px}
+  .act-label{position:static;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+  .act-n{font-size:52px}
+  .brief,.lessons{grid-template-columns:1fr}
 }
 /* ===== CELULAR ===== */
 @media (max-width:640px){
@@ -333,6 +372,11 @@ body[data-view="sobre-mi"] footer .gracias{display:block}   /* "Gracias" solo en
   .copy{font-size:19px}
   .socials a{font-size:22px}
   .end-img{margin-top:36px}
+  .case-top h1{font-size:clamp(36px,11vw,56px)}
+  .act-body>p,.results li{font-size:14.5px}
+  .act-n{font-size:44px}.act-tema{font-size:20px}
+  .quote{font-size:22px;padding-left:16px}
+  .lesson{padding:16px}.lesson b{font-size:20px}
   /* Pie */
   footer .mk-horse{width:58px}
   footer .gracias{font-size:30px}
@@ -469,23 +513,67 @@ var works=[
    desc:"Un render en homenaje a los Backrooms (Me gustó bastante la película eh). Se hizo el modelo, texturizado y animación. Se trabajó en formato vertical y horizontal. Trabajé puramente en Blender.",
    facts:{"Año":"2026",Rol:"Modelado, texturizado y animación",Herramientas:"Blender",Formato:"Vertical y horizontal"}}
 ];
-/* Estudios de caso. intro: párrafos de presentación. pasos: [título, texto]. galeria: imágenes al final de la página */
+/* Estudios de caso — estructura narrativa en tres actos + epílogo.
+   resumen: bajada bajo el título (también sale en la tarjeta de Inicio y Estudios de caso).
+   facts: ficha técnica (cliente/proyecto, año, disciplina, herramientas, rol…).
+   actos: cada acto tiene n, tema, titulo, parrafos y, opcionalmente:
+     brief [[título, texto]], pasos [[título, texto]], cita, resultados [texto], img + pie.
+   epilogo: sección extra adaptada al proyecto (aquí, aprendizajes). */
 var cases=[
-  {id:"mutarte",t:"Mutarte",fecha:"2026",tex:"tiles",seed:5,
-   img:"mutarte1.jpg",                                  /* imagen de la tarjeta en Inicio y Estudios de caso */
-   galeria:["mutarte1.jpg","mutarte2.jpg","mutarte3.jpg"],
-   facts:{Proyecto:"Revista digital",Rol:"Project Manager",Equipo:"20 personas",Metodología:"Scrum"},
-   intro:[
-    "Para este proyecto se nos pidió desarrollar una revista digital. El trabajo se organizó bajo la metodología Scrum, donde asumí el rol de Project Manager en un equipo de 20 personas.",
-    "Me encargué de coordinar el flujo de trabajo y facilitar la comunicación entre áreas y con el cliente, cuidando la calidad del producto y que respondiera a lo que el cliente buscaba, asegurando además que cada sprint se cumpliera dentro de los tiempos establecidos."
+  {id:"mutarte",t:"Mutarte",fecha:"2024",tex:"tiles",seed:5,
+   img:"mutarte1.jpg",                                  /* imagen de la tarjeta y portada del caso */
+   resumen:"Una revista digital hecha por 20 personas en un semestre exigente. Mi trabajo fue que todas avanzaran en la misma dirección.",
+   facts:{
+    "Cliente / proyecto":"Mutarte · revista digital (proyecto académico)",
+    "Año":"2024",
+    "Disciplina":"Gestión de proyectos · Diseño editorial digital",
+    "Herramientas":"Scrum: sprints, tablero de tareas y reuniones de seguimiento",
+    "Rol":"Project Manager",
+    "Equipo":"20 personas"
+   },
+   actos:[
+    {n:"Acto 1",tema:"Conflicto y brief",
+     titulo:"La Revista",
+     parrafos:[
+      "El encargo se trataba de un proyecto asignado por nuestro docente: desarrollar una revista digital punk que desafiara la estructura tradicional, con la metodología Scrum. Con un curso de 20 personas aproximadamente, necesitábamos delimitar las áreas de trabajo y la duración de los sprints.",
+      "Asumí el rol de Project Manager. Mi trabajo era lograr que el equipo completo avanzara en una misma dirección: ordenar el flujo de trabajo, ser el puente entre áreas y con el cliente, y cuidar que cada sprint se cerrara a tiempo con los objetivos logrados."
+     ],
+     brief:[
+      ["Encargo","Desarrollar una revista digital punk que desafiara la estructura tradicional."],
+      ["Desafío","Coordinar a 20 personas en áreas interdependientes, durante un semestre especialmente exigente."],
+      ["Objetivo","Un producto de calidad, fiel a lo que buscaba el cliente y entregado sprint a sprint dentro de los tiempos."]
+     ]},
+    {n:"Acto 2",tema:"Proceso y transformación",
+     titulo:"Los Equipos",
+     pasos:[
+      ["Poner las bases","Arrancamos asignando roles, armando los equipos y organizando las herramientas de trabajo. Después analizamos el proyecto en conjunto y trazamos la ruta de sprints. Con el avance, algunos tiempos se estiraron según lo que el proceso iba pidiendo, y el plan se ajustó con ellos."],
+      ["Aprovechar los tiempos muertos","Al repartir las tareas noté que algunos equipos tenían poca carga en las primeras etapas. En lugar de dejarlos en espera, los puse a preparar los recursos que otros equipos iban a necesitar más adelante. Ese tiempo invertido al inicio se convirtió en ventaja en las fases siguientes."],
+      ["Contener la reacción en cadena","El apartado visual se retrasó y, como mucho dependía de él, el atraso empezó a arrastrar a los demás equipos. La respuesta fue doble: horas adicionales de trabajo y una reorganización del equipo, moviendo integrantes hacia las áreas que más lo necesitaban."],
+      ["Ayuda mutua","La etapa de programación trajo incidentes técnicos que logramos resolver a tiempo. Al mismo tiempo, el cansancio de un semestre particularmente exigente empezó a notarse. Lo que sostuvo el ritmo fue el compromiso y el apoyo mutuo entre equipos."]
+     ],
+     cita:"Empezamos a mantener un mejor ritmo entre todos.",
+     img:"mutarte2.jpg",pie:"Mutarte — proceso"},
+    {n:"Acto 3",tema:"Desenlace e impacto",
+     titulo:"Una revista completa y un equipo que llegó entero",
+     parrafos:[
+      "En la presentación final se pudo ver el trabajo concluido. Si bien hubo ciertos imprevistos, también hubo una determinación genuina de los equipos por resolverlos.",
+      "Al final, tuvimos un producto cuyo resultado gustó a todos, incluido el docente."
+     ],
+     resultados:[
+      "Revista digital presentada completa, integrando el trabajo de todos los equipos.",
+      "El retraso del área visual se compensó sin perder la entrega.",
+      "Resultado satisfactorio para el docente y para el equipo."
+     ],
+     img:"mutarte3.jpg",pie:"Mutarte — resultado final"}
    ],
-   pasos:[
-    ["Asignación y organización inicial","En primer lugar, se realizó la asignación de roles y la conformación de los equipos de trabajo, así como la organización de las herramientas necesarias para el desarrollo del proyecto. Posteriormente, se llevó a cabo el análisis general del proyecto y la planificación de los pasos a seguir. A medida que avanzaban los sprints, algunos tiempos de trabajo se fueron extendiendo debido a las necesidades que surgían durante el proceso."],
-    ["Distribución de tareas","Una vez establecida la organización inicial, se procedió a la asignación de tareas a cada equipo. Debido a que algunos grupos no contaban con una carga de trabajo considerable durante las primeras etapas, se aprovechó este tiempo para que pudieran preparar y desarrollar los recursos necesarios para apoyar el trabajo de otros equipos en las siguientes fases del proyecto."],
-    ["Percances iniciales y reorganización","Durante las primeras etapas surgieron algunos inconvenientes, principalmente relacionados con el retraso del apartado visual, lo que generó una reacción en cadena que afectó el avance de los demás equipos. Sin embargo, esta dificultad pudo ser compensada mediante horas adicionales de trabajo y la reorganización de los integrantes, trasladando a varios miembros entre equipos para reforzar las áreas que más lo necesitaban."],
-    ["Desarrollo de la programación","Con el avance del proyecto, se dio inicio a la etapa de programación, la cual presentó diversos incidentes técnicos y dificultades que, afortunadamente, pudieron resolverse a tiempo. Paralelamente, comenzó a hacerse evidente el cansancio de los integrantes, debido a que se trataba de un semestre particularmente exigente. A pesar de ello, el compromiso y el apoyo mutuo entre los equipos permitieron superar las dificultades y continuar con el desarrollo."],
-    ["Presentación final","Finalmente, se logró presentar un trabajo complejo y completo, que integró los esfuerzos de todos los equipos a lo largo del proceso. A pesar de los inconvenientes, los retrasos y el esfuerzo adicional requerido, el resultado final fue satisfactorio, tanto para el docente como para los integrantes del proyecto, quienes pudieron ver reflejado su compromiso y trabajo colaborativo en el producto presentado."]
-   ]}
+   epilogo:{n:"Epílogo",tema:"Aprendizajes",
+    titulo:"Lo que me llevo",
+    items:[
+     ["Los retrasos pueden perjudicar más de lo que uno cree","El retraso del área visual me enseñó a identificar qué tareas sostienen a las demás y a vigilarlas desde el primer sprint."],
+     ["Un equipo flexible resiste mejor","Mover personas no fue un castigo ni una falta inicial de organización, sino reconocer para qué es mejor cada una y aprovechar sus talentos."],
+     ["Cuidar al equipo también es gestionar","Entender los tiempos personales y respetar las limitaciones de cada uno ayuda a desarrollar un mejor entorno."]
+    ]}
+  }
 ];
 
 /* ================= TEXTURAS DE MARCADOR ================= */
@@ -572,7 +660,7 @@ function workBlock(w){
 }
 function caseLine(c){
   return '<a class="case-line" href="#caso-'+c.id+'" data-open="'+c.id+'">'+media(c.img,c.tex,c.seed,96,60,"",c.t,"c-"+c.id)+
-    '<div class="txt"><span class="kicker">'+c.fecha+'</span><h3>'+esc(c.t)+'</h3><p class="muted">'+esc(c.intro?c.intro[0]:L1)+'</p><span class="go">Leer <i class="pa pa-r" aria-hidden="true"></i></span></div></a>'
+    '<div class="txt"><span class="kicker">'+c.fecha+'</span><h3>'+esc(c.t)+'</h3><p class="muted">'+esc(c.resumen||(c.intro?c.intro[0]:L1))+'</p><span class="go">Leer <i class="pa pa-r" aria-hidden="true"></i></span></div></a>'
 }
 function contactBlock(){
   return '<div class="contact"><h2>Contacto</h2>'+
@@ -613,23 +701,34 @@ function project(id){
     pnHtml(works,i,"proyecto-","Trabajo anterior","Siguiente trabajo");
   return true
 }
+/* Estudio de caso: portada, ficha técnica, tres actos y epílogo */
 function article(id){
   var i=cases.findIndex(function(c){return c.id===id});if(i<0)return false;
-  var c=cases[i],g=(c.galeria||[]).filter(Boolean);
-  var intro=(c.intro||[]).map(function(t){return '<p>'+esc(t)+'</p>'}).join("");
-  /* las imágenes se reparten entre los pasos del proceso (nunca después del último) */
-  var after={};   /* imágenes al final de la página */
-  var steps=(c.pasos||[]).map(function(p,j){
-    var li='<li><span class="n">'+(j+1)+'</span><div><b>'+esc(p[0])+'</b><p>'+esc(p[1])+'</p></div></li>';
-    return li+(after[j+1]||[]).map(function(src){return '<li class="step-img">'+media(src,c.tex,c.seed,64,64,"",c.t+" — "+p[0])+'</li>'}).join("");
-  }).join("");
-  document.getElementById("article").innerHTML=
-    '<div class="p-head case-head"><h1>'+esc(c.t)+'</h1><span class="kicker year">'+c.fecha+'</span></div>'+
-    factsHtml(c.facts).replace('class="facts"','class="facts facts-top"')+
-    '<div class="prose">'+intro+(steps?'<h2>Proceso</h2><ol class="steps">'+steps+'</ol>':'')+'</div>'+
-    /* imágenes al final, antes de anterior/siguiente: completas y sin recortar */
-    (g.length?'<div class="gallery real end-img">'+g.map(function(src,j){return media(src,c.tex,c.seed,64,64,"",c.t+" imagen "+(j+1))}).join("")+'</div>'
-             :media(c.img,c.tex,c.seed,128,72,"p-hero end-img",c.t))+
+  var c=cases[i];
+  function label(n,num,tema){
+    return '<div class="act-label"><span class="act-n" aria-hidden="true">'+num+'</span><span class="kicker">'+esc(n)+'</span><span class="act-tema">'+esc(tema)+'</span></div>'
+  }
+  function act(a,j){
+    var b='<h2>'+esc(a.titulo)+'</h2>'+(a.parrafos||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join("");
+    if(a.brief)b+='<dl class="brief">'+a.brief.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("")+'</dl>';
+    if(a.pasos)b+='<ol class="steps">'+a.pasos.map(function(p,k){return '<li><span class="n">'+(k+1)+'</span><div><b>'+esc(p[0])+'</b><p>'+esc(p[1])+'</p></div></li>'}).join("")+'</ol>';
+    if(a.cita)b+='<blockquote class="quote">'+esc(a.cita)+'</blockquote>';
+    if(a.resultados)b+='<ul class="results">'+a.resultados.map(function(r){return '<li><i class="pa pa-r" aria-hidden="true"></i><span>'+esc(r)+'</span></li>'}).join("")+'</ul>';
+    if(a.img)b+='<figure class="act-img">'+media(a.img,c.tex,c.seed+j*17,96,60,"",c.t+" — "+a.titulo)+(a.pie?'<figcaption>'+esc(a.pie)+'</figcaption>':'')+'</figure>';
+    return '<section class="act">'+label(a.n,"0"+(j+1),a.tema)+'<div class="act-body">'+b+'</div></section>'
+  }
+  var acts=(c.actos||[]).map(act).join("");
+  var ep=c.epilogo?'<section class="act act-extra">'+label(c.epilogo.n,"+",c.epilogo.tema)+
+    '<div class="act-body"><h2>'+esc(c.epilogo.titulo)+'</h2><ol class="lessons">'+
+    c.epilogo.items.map(function(x){return '<li class="lesson"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></li>'}).join("")+
+    '</ol></div></section>':'';
+  var f=c.facts||{},nf=Object.keys(f).length;
+  document.getElementById("article").innerHTML='<a class="back" href="#casos"><i class="pa pa-l" aria-hidden="true"></i> Estudios de caso</a>'+
+    '<div class="case-top"><span class="kicker">Estudio de caso · '+esc(c.fecha)+'</span><h1>'+esc(c.t)+'</h1>'+
+      (c.resumen?'<p class="case-lead">'+esc(c.resumen)+'</p>':'')+'</div>'+
+    media(c.img,c.tex,c.seed,128,56,"case-hero",c.t,"c-"+c.id)+
+    factsHtml(f).replace('style="--n:'+nf+'"','style="--n:'+(nf>4?3:nf)+'"')+
+    '<div class="acts">'+acts+ep+'</div>'+
     pnHtml(cases,i,"caso-","Caso anterior","Siguiente caso");
   return true
 }
